@@ -30,26 +30,19 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 
 Record your plan here before editing code.
 
-- Presentation tier decision:
-    React routes display API data with a shared fetch wrapper. Each screen handles loading, empty, and error states accessibly. The workouts screen requests `/api/workouts/suggestions/mona@example.com`.
+- Presentation tier decision: React routes display API data with a shared fetch wrapper. Each screen handles loading, empty, and error states accessibly. The workouts screen requests `/api/workouts/suggestions/mona@example.com`.
 
-- Logic tier decision:
-  Express routes under `/api/*` validate requests, use Mongoose models, return deliberate `4xx` errors for invalid IDs or missing resources, and avoid Mongoose cast-error `500`s.
+- Logic tier decision: Express routes under `/api/*` validate requests, use Mongoose models, return deliberate `4xx` errors for invalid IDs or missing resources, and avoid Mongoose cast-error `500`s.
 
-- Data tier decision:
-  Mongoose schemas require valid linked IDs, names, goals, activity values, and workout fields. Seeded data must be idempotent and preserve unrelated existing records.
+- Data tier decision: Mongoose schemas require valid linked IDs, names, goals, activity values, and workout fields. Seeded data must be idempotent and preserve unrelated existing records.
 
-- Activity tracking approach:
-  POST validates `userId` and `teamId`, verifies both records exist, computes positive `points` from `minutes`, and stores `occurredAt`. GET lists activities.
+- Activity tracking approach: POST validates `userId` and `teamId`, verifies both records exist, computes positive `points` from `minutes`, and stores `occurredAt`. GET lists activities.
 
-- Team management approach:
-  POST rejects a missing name with `400`, creates the team with submitted `name`, `mascot`, and `members`, and GET returns teams with members.
+- Team management approach: POST rejects a missing name with `400`, creates the team with submitted `name`, `mascot`, and `members`, and GET returns teams with members.
 
-- Leaderboard approach:
-  Sum activity `points` by team, sort totals descending, assign a 1-based rank, and return `teamName`, `totalPoints`, and `rank`.
+- Leaderboard approach: Sum activity `points` by team, sort totals descending, assign a 1-based rank, and return `teamName`, `totalPoints`, and `rank`.
 
-- Workout suggestions approach:
-  Find the user by email and use their fitness goal or recent activity type to select the matching workout. Return `404` for an unknown email and include a reason tied to the goal or activity.
+- Workout suggestions approach: Find the user by email and use their fitness goal or recent activity type to select the matching workout. Return `404` for an unknown email and include a reason tied to the goal or activity.
   
 ## Test plan
 
